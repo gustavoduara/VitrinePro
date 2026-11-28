@@ -36,9 +36,10 @@ const dotsHTML = site.models
   .join('\n        ');
 
 const marqueeItems = [
-  `Free delivery from $200`,
-  `30-day returns`,
-  `Complete a look and save 15%`,
+  `Frete grátis para Lages`,
+  `Troca garantida em 30 dias`,
+  `Nike · Jordan · Adidas · Vans · Puma · Crocs`,
+  `A maior rede de streetwear de Lages`,
 ];
 const marqueeHTML = [...marqueeItems, ...marqueeItems, ...marqueeItems, ...marqueeItems]
   .map(t => `<span>${t}</span>`)

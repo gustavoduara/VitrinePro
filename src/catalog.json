@@ -1,40 +1,40 @@
 {
-  "brand": "Carusel",
-  "tagline": "Curated runway, endless style.",
+  "brand": "Kings",
+  "tagline": "A maior rede de streetwear.",
   "currency": "BRL",
   "nav": [
-    "New In",
-    "Collections",
-    "About"
+    "Lançamentos",
+    "Sneakers",
+    "Roupas"
   ],
   "models": [
     {
       "id": "look-1",
-      "name": "Urban Edge",
+      "name": "Street Royal",
       "image": "assets/models/model-1.jpg",
       "pieces": [
         {
-          "name": "Cropped Zip Hoodie",
-          "category": "Outerwear",
-          "price": 349,
+          "name": "Hoodie Nike Sportswear Club",
+          "category": "Tops",
+          "price": 379.9,
           "pin": [
             0.48,
             0.28
           ]
         },
         {
-          "name": "Cargo Wide Pants",
+          "name": "Calça Jogger Nike",
           "category": "Bottoms",
-          "price": 289,
+          "price": 319.9,
           "pin": [
             0.42,
             0.62
           ]
         },
         {
-          "name": "Platform Sneakers",
-          "category": "Shoes",
-          "price": 459,
+          "name": "Air Jordan 1 Mid",
+          "category": "Sneakers",
+          "price": 999.9,
           "pin": [
             0.5,
             0.92
@@ -44,31 +44,31 @@
     },
     {
       "id": "look-2",
-      "name": "Dark Matter",
+      "name": "Urban Crown",
       "image": "assets/models/model-2.jpg",
       "pieces": [
         {
-          "name": "Nylon Bomber Jacket",
+          "name": "Jaqueta Corta-Vento Adidas",
           "category": "Outerwear",
-          "price": 599,
+          "price": 449.9,
           "pin": [
             0.5,
             0.3
           ]
         },
         {
-          "name": "Navy Utility Trousers",
+          "name": "Calça Approve Classic",
           "category": "Bottoms",
-          "price": 319,
+          "price": 289.9,
           "pin": [
             0.46,
             0.65
           ]
         },
         {
-          "name": "Leather Low-tops",
-          "category": "Shoes",
-          "price": 489,
+          "name": "Adidas Superstar",
+          "category": "Sneakers",
+          "price": 599.9,
           "pin": [
             0.5,
             0.93
@@ -78,31 +78,31 @@
     },
     {
       "id": "look-3",
-      "name": "Sand Dune",
+      "name": "Skate Session",
       "image": "assets/models/model-3.jpg",
       "pieces": [
         {
-          "name": "Linen Cropped Jacket",
-          "category": "Outerwear",
-          "price": 429,
+          "name": "Camiseta Vans Classic",
+          "category": "Tops",
+          "price": 179.9,
           "pin": [
             0.48,
             0.26
           ]
         },
         {
-          "name": "Silk Midi Slip Dress",
-          "category": "Dresses",
-          "price": 549,
+          "name": "Bermuda Approve Streetwear",
+          "category": "Bottoms",
+          "price": 219.9,
           "pin": [
             0.5,
             0.55
           ]
         },
         {
-          "name": "Leather Flat Sandals",
-          "category": "Shoes",
-          "price": 299,
+          "name": "Vans Old Skool",
+          "category": "Sneakers",
+          "price": 449.9,
           "pin": [
             0.5,
             0.93
@@ -112,31 +112,31 @@
     },
     {
       "id": "look-4",
-      "name": "Autumn Suede",
+      "name": "Fresh Drop",
       "image": "assets/models/model-4.jpg",
       "pieces": [
         {
-          "name": "Suede Overshirt Jacket",
-          "category": "Outerwear",
-          "price": 1290,
+          "name": "Moletom Puma Essentials",
+          "category": "Tops",
+          "price": 349.9,
           "pin": [
             0.48,
             0.32
           ]
         },
         {
-          "name": "Tailored Wool Trousers",
+          "name": "Calça Cargo Approve",
           "category": "Bottoms",
-          "price": 399,
+          "price": 329.9,
           "pin": [
             0.46,
             0.65
           ]
         },
         {
-          "name": "Suede Desert Boots",
-          "category": "Shoes",
-          "price": 549,
+          "name": "Puma Suede Classic",
+          "category": "Sneakers",
+          "price": 499.9,
           "pin": [
             0.48,
             0.93
@@ -146,31 +146,31 @@
     },
     {
       "id": "look-5",
-      "name": "Ivory Power",
+      "name": "Night Prowl",
       "image": "assets/models/model-5.jpg",
       "pieces": [
         {
-          "name": "Oversized Blazer",
+          "name": "Jaqueta Nike Windrunner",
           "category": "Outerwear",
-          "price": 749,
+          "price": 549.9,
           "pin": [
             0.5,
             0.3
           ]
         },
         {
-          "name": "Straight Indigo Jeans",
+          "name": "Calça Nike Tech Fleece",
           "category": "Bottoms",
-          "price": 349,
+          "price": 479.9,
           "pin": [
             0.46,
             0.65
           ]
         },
         {
-          "name": "Canvas Low Sneakers",
-          "category": "Shoes",
-          "price": 389,
+          "name": "Nike Dunk Low",
+          "category": "Sneakers",
+          "price": 849.9,
           "pin": [
             0.5,
             0.92
@@ -180,31 +180,31 @@
     },
     {
       "id": "look-6",
-      "name": "Charcoal Overcoat",
+      "name": "Comfort King",
       "image": "assets/models/model-6.jpg",
       "pieces": [
         {
-          "name": "Wool Belted Overcoat",
-          "category": "Outerwear",
-          "price": 1490,
+          "name": "Moletom Adidas Trefoil",
+          "category": "Tops",
+          "price": 399.9,
           "pin": [
             0.5,
             0.32
           ]
         },
         {
-          "name": "Pleated Wide Trousers",
+          "name": "Calça Adidas Essentials",
           "category": "Bottoms",
-          "price": 429,
+          "price": 299.9,
           "pin": [
             0.44,
             0.68
           ]
         },
         {
-          "name": "Chunky Leather Derbies",
-          "category": "Shoes",
-          "price": 589,
+          "name": "Crocs Classic Clog",
+          "category": "Sneakers",
+          "price": 249.9,
           "pin": [
             0.5,
             0.93
