@@ -1,0 +1,158 @@
+{
+  "brand": "Carusel",
+  "tagline": "Curated runway, endless style.",
+  "currency": "BRL",
+  "nav": ["New In", "Collections", "About"],
+  "models": [
+    {
+      "id": "look-1",
+      "name": "Urban Edge",
+      "image": "assets/models/model-1.jpg",
+      "pieces": [
+        {
+          "name": "Cropped Zip Hoodie",
+          "category": "Outerwear",
+          "price": 349.00,
+          "pin": [0.48, 0.28]
+        },
+        {
+          "name": "Cargo Wide Pants",
+          "category": "Bottoms",
+          "price": 289.00,
+          "pin": [0.42, 0.62]
+        },
+        {
+          "name": "Platform Sneakers",
+          "category": "Shoes",
+          "price": 459.00,
+          "pin": [0.50, 0.92]
+        }
+      ]
+    },
+    {
+      "id": "look-2",
+      "name": "Dark Matter",
+      "image": "assets/models/model-2.jpg",
+      "pieces": [
+        {
+          "name": "Nylon Bomber Jacket",
+          "category": "Outerwear",
+          "price": 599.00,
+          "pin": [0.50, 0.30]
+        },
+        {
+          "name": "Navy Utility Trousers",
+          "category": "Bottoms",
+          "price": 319.00,
+          "pin": [0.46, 0.65]
+        },
+        {
+          "name": "Leather Low-tops",
+          "category": "Shoes",
+          "price": 489.00,
+          "pin": [0.50, 0.93]
+        }
+      ]
+    },
+    {
+      "id": "look-3",
+      "name": "Sand Dune",
+      "image": "assets/models/model-3.jpg",
+      "pieces": [
+        {
+          "name": "Linen Cropped Jacket",
+          "category": "Outerwear",
+          "price": 429.00,
+          "pin": [0.48, 0.26]
+        },
+        {
+          "name": "Silk Midi Slip Dress",
+          "category": "Dresses",
+          "price": 549.00,
+          "pin": [0.50, 0.55]
+        },
+        {
+          "name": "Leather Flat Sandals",
+          "category": "Shoes",
+          "price": 299.00,
+          "pin": [0.50, 0.93]
+        }
+      ]
+    },
+    {
+      "id": "look-4",
+      "name": "Autumn Suede",
+      "image": "assets/models/model-4.jpg",
+      "pieces": [
+        {
+          "name": "Suede Overshirt Jacket",
+          "category": "Outerwear",
+          "price": 1290.00,
+          "pin": [0.48, 0.32]
+        },
+        {
+          "name": "Tailored Wool Trousers",
+          "category": "Bottoms",
+          "price": 399.00,
+          "pin": [0.46, 0.65]
+        },
+        {
+          "name": "Suede Desert Boots",
+          "category": "Shoes",
+          "price": 549.00,
+          "pin": [0.48, 0.93]
+        }
+      ]
+    },
+    {
+      "id": "look-5",
+      "name": "Ivory Power",
+      "image": "assets/models/model-5.jpg",
+      "pieces": [
+        {
+          "name": "Oversized Blazer",
+          "category": "Outerwear",
+          "price": 749.00,
+          "pin": [0.50, 0.30]
+        },
+        {
+          "name": "Straight Indigo Jeans",
+          "category": "Bottoms",
+          "price": 349.00,
+          "pin": [0.46, 0.65]
+        },
+        {
+          "name": "Canvas Low Sneakers",
+          "category": "Shoes",
+          "price": 389.00,
+          "pin": [0.50, 0.92]
+        }
+      ]
+    },
+    {
+      "id": "look-6",
+      "name": "Charcoal Overcoat",
+      "image": "assets/models/model-6.jpg",
+      "pieces": [
+        {
+          "name": "Wool Belted Overcoat",
+          "category": "Outerwear",
+          "price": 1490.00,
+          "pin": [0.50, 0.32]
+        },
+        {
+          "name": "Pleated Wide Trousers",
+          "category": "Bottoms",
+          "price": 429.00,
+          "pin": [0.44, 0.68]
+        },
+        {
+          "name": "Chunky Leather Derbies",
+          "category": "Shoes",
+          "price": 589.00,
+          "pin": [0.50, 0.93]
+        }
+      ]
+    }
+  ]
+}
