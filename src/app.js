@@ -200,8 +200,9 @@ bagItems.addEventListener('click', (e) => {
 });
 
 function pulseCount() {
-  bagCount.style.transform = 'scale(1.4)';
-  setTimeout(() => bagCount.style.transform = '', 200);
+  bagCount.classList.remove('bag-count-pulse');
+  void bagCount.offsetWidth;
+  bagCount.classList.add('bag-count-pulse');
 }
 
 // ── Bag Drawer ───────────────────────────────
@@ -267,6 +268,18 @@ checkoutForm.addEventListener('submit', (e) => {
     }, 2000);
   }, 1800);
 });
+
+// ── Parallax on Hero ────────────────────────
+const heroTitle = document.querySelector('.hero-title');
+const heroSub   = document.querySelector('.hero-sub');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (y < 400) {
+    const offset = y * 0.15;
+    heroTitle.style.transform = `translateY(${offset}px)`;
+    heroSub.style.opacity = Math.max(0, 1 - y / 300);
+  }
+}, { passive: true });
 
 // ── Mobile Panel Toggle ─────────────────────
 const lookPanelTab = document.querySelector('.look-panel-tab');
