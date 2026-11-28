@@ -7,7 +7,7 @@
   <meta name="description" content="{{BRAND}}: {{TAGLINE}}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
@@ -22,14 +22,14 @@
     <a href="/" class="logo">{{BRAND}}</a>
     <div class="header-right">
       {{NAV_LINKS}}
-      <button class="bag-toggle" id="bagToggle">Cart (<span id="bagCount">0</span>)</button>
+      <button class="bag-toggle" id="bagToggle">Sacola (<span id="bagCount">0</span>)</button>
     </div>
   </header>
 
   <div class="main-content">
     <div class="main-left">
-      <h1 class="hero-title">Dress the whole story.</h1>
-      <p class="hero-sub">Six outfits, styled from first layer to last step. Tap a number to reveal the piece.</p>
+      <h1 class="hero-title">Vista-se de<br><span class="accent">atitude.</span></h1>
+      <p class="hero-sub">Looks completos das maiores marcas do streetwear. Toque nos números para explorar cada peça.</p>
 
       <runway-section mode="ring" data-models='{{MODELS_DATA}}'>
         <div class="runway-stage">
@@ -45,7 +45,7 @@
 
   <aside class="look-panel open" id="lookPanel">
     <div class="look-panel-inner">
-      <p class="look-panel-tab">The Look</p>
+      <p class="look-panel-tab">O Look</p>
       <p class="look-panel-name" id="lookName">—</p>
       <div class="look-pieces" id="lookPieces"></div>
     </div>
@@ -55,24 +55,24 @@
     <div class="bag-drawer-overlay" id="bagOverlay"></div>
     <div class="bag-drawer-content">
       <div class="bag-header">
-        <h2>Your Bag</h2>
+        <h2>Sua Sacola</h2>
         <button class="bag-close" id="bagClose">&times;</button>
       </div>
       <div class="bag-items" id="bagItems">
-        <p class="bag-empty">Your bag is empty.</p>
+        <p class="bag-empty">Sua sacola está vazia.</p>
       </div>
       <div class="bag-footer" id="bagFooter" hidden>
         <div class="bag-total">
           <span>Total</span>
           <span id="bagTotal">R$ 0,00</span>
         </div>
-        <button class="bag-checkout">Checkout</button>
+        <button class="bag-checkout">Finalizar Compra</button>
       </div>
     </div>
   </div>
 
   <footer class="site-footer">
-    <p>&copy; {{YEAR}} {{BRAND}}</p>
+    <p>&copy; {{YEAR}} {{BRAND}} — Lages, SC</p>
   </footer>
 
   <script type="module" src="src/spring.js"></script>
