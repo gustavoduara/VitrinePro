@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carusel — Curated runway, endless style.</title>
+  <meta name="description" content="Carusel: Curated runway, endless style.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="/" class="logo">Carusel</a>
+    <nav class="main-nav">
+      <a href="#">New In</a>
+            <a href="#">Collections</a>
+            <a href="#">About</a>
+    </nav>
+    <button class="bag-toggle" id="bagToggle">Bag (<span id="bagCount">0</span>)</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 class="hero-title">Curated runway, endless style.</h1>
+      <div class="hero-controls">
+        <button class="mode-btn active" data-mode="ring">Ring View</button>
+        <button class="mode-btn" data-mode="scroll">Scroll View</button>
+      </div>
+    </section>
+
+    <runway-section mode="ring" data-models='[{"id":"look-1","name":"Urban Edge","image":"assets/models/model-1.jpg","pieces":[{"name":"Cropped Zip Hoodie","category":"Outerwear","price":349,"pin":[0.48,0.28]},{"name":"Cargo Wide Pants","category":"Bottoms","price":289,"pin":[0.42,0.62]},{"name":"Platform Sneakers","category":"Shoes","price":459,"pin":[0.5,0.92]}]},{"id":"look-2","name":"Dark Matter","image":"assets/models/model-2.jpg","pieces":[{"name":"Nylon Bomber Jacket","category":"Outerwear","price":599,"pin":[0.5,0.3]},{"name":"Navy Utility Trousers","category":"Bottoms","price":319,"pin":[0.46,0.65]},{"name":"Leather Low-tops","category":"Shoes","price":489,"pin":[0.5,0.93]}]},{"id":"look-3","name":"Sand Dune","image":"assets/models/model-3.jpg","pieces":[{"name":"Linen Cropped Jacket","category":"Outerwear","price":429,"pin":[0.48,0.26]},{"name":"Silk Midi Slip Dress","category":"Dresses","price":549,"pin":[0.5,0.55]},{"name":"Leather Flat Sandals","category":"Shoes","price":299,"pin":[0.5,0.93]}]},{"id":"look-4","name":"Autumn Suede","image":"assets/models/model-4.jpg","pieces":[{"name":"Suede Overshirt Jacket","category":"Outerwear","price":1290,"pin":[0.48,0.32]},{"name":"Tailored Wool Trousers","category":"Bottoms","price":399,"pin":[0.46,0.65]},{"name":"Suede Desert Boots","category":"Shoes","price":549,"pin":[0.48,0.93]}]},{"id":"look-5","name":"Ivory Power","image":"assets/models/model-5.jpg","pieces":[{"name":"Oversized Blazer","category":"Outerwear","price":749,"pin":[0.5,0.3]},{"name":"Straight Indigo Jeans","category":"Bottoms","price":349,"pin":[0.46,0.65]},{"name":"Canvas Low Sneakers","category":"Shoes","price":389,"pin":[0.5,0.92]}]},{"id":"look-6","name":"Charcoal Overcoat","image":"assets/models/model-6.jpg","pieces":[{"name":"Wool Belted Overcoat","category":"Outerwear","price":1490,"pin":[0.5,0.32]},{"name":"Pleated Wide Trousers","category":"Bottoms","price":429,"pin":[0.44,0.68]},{"name":"Chunky Leather Derbies","category":"Shoes","price":589,"pin":[0.5,0.93]}]}]'>
+      <div class="runway-stage">
+        
+        <div class="runway-model" data-index="0" data-look-id="look-1">
+          <img src="assets/models/model-1.jpg" alt="Urban Edge" loading="eager" draggable="false">
+          <span class="look-label">Urban Edge</span>
+          <button class="pin" data-piece="0" style="left:48%;top:28.000000000000004%"><span>1</span></button>
+          <button class="pin" data-piece="1" style="left:42%;top:62%"><span>2</span></button>
+          <button class="pin" data-piece="2" style="left:50%;top:92%"><span>3</span></button>
+        </div>
+
+        <div class="runway-model" data-index="1" data-look-id="look-2">
+          <img src="assets/models/model-2.jpg" alt="Dark Matter" loading="eager" draggable="false">
+          <span class="look-label">Dark Matter</span>
+          <button class="pin" data-piece="0" style="left:50%;top:30%"><span>1</span></button>
+          <button class="pin" data-piece="1" style="left:46%;top:65%"><span>2</span></button>
+          <button class="pin" data-piece="2" style="left:50%;top:93%"><span>3</span></button>
+        </div>
+
+        <div class="runway-model" data-index="2" data-look-id="look-3">
+          <img src="assets/models/model-3.jpg" alt="Sand Dune" loading="lazy" draggable="false">
+          <span class="look-label">Sand Dune</span>
+          <button class="pin" data-piece="0" style="left:48%;top:26%"><span>1</span></button>
+          <button class="pin" data-piece="1" style="left:50%;top:55.00000000000001%"><span>2</span></button>
+          <button class="pin" data-piece="2" style="left:50%;top:93%"><span>3</span></button>
+        </div>
+
+        <div class="runway-model" data-index="3" data-look-id="look-4">
+          <img src="assets/models/model-4.jpg" alt="Autumn Suede" loading="lazy" draggable="false">
+          <span class="look-label">Autumn Suede</span>
+          <button class="pin" data-piece="0" style="left:48%;top:32%"><span>1</span></button>
+          <button class="pin" data-piece="1" style="left:46%;top:65%"><span>2</span></button>
+          <button class="pin" data-piece="2" style="left:48%;top:93%"><span>3</span></button>
+        </div>
+
+        <div class="runway-model" data-index="4" data-look-id="look-5">
+          <img src="assets/models/model-5.jpg" alt="Ivory Power" loading="lazy" draggable="false">
+          <span class="look-label">Ivory Power</span>
+          <button class="pin" data-piece="0" style="left:50%;top:30%"><span>1</span></button>
+          <button class="pin" data-piece="1" style="left:46%;top:65%"><span>2</span></button>
+          <button class="pin" data-piece="2" style="left:50%;top:92%"><span>3</span></button>
+        </div>
+
+        <div class="runway-model" data-index="5" data-look-id="look-6">
+          <img src="assets/models/model-6.jpg" alt="Charcoal Overcoat" loading="lazy" draggable="false">
+          <span class="look-label">Charcoal Overcoat</span>
+          <button class="pin" data-piece="0" style="left:50%;top:32%"><span>1</span></button>
+          <button class="pin" data-piece="1" style="left:44%;top:68%"><span>2</span></button>
+          <button class="pin" data-piece="2" style="left:50%;top:93%"><span>3</span></button>
+        </div>
+      </div>
+    </runway-section>
+
+    <aside class="look-panel" id="lookPanel">
+      <div class="look-panel-inner">
+        <h2 class="look-panel-title">The Look</h2>
+        <p class="look-panel-name" id="lookName">—</p>
+        <div class="look-pieces" id="lookPieces"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="bag-drawer" id="bagDrawer">
+    <div class="bag-drawer-overlay" id="bagOverlay"></div>
+    <div class="bag-drawer-content">
+      <div class="bag-header">
+        <h2>Your Bag</h2>
+        <button class="bag-close" id="bagClose">&times;</button>
+      </div>
+      <div class="bag-items" id="bagItems">
+        <p class="bag-empty">Your bag is empty.</p>
+      </div>
+      <div class="bag-footer" id="bagFooter" hidden>
+        <div class="bag-total">
+          <span>Total</span>
+          <span id="bagTotal">R$ 0,00</span>
+        </div>
+        <button class="bag-checkout">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Carusel. All rights reserved.</p>
+  </footer>
+
+  <script type="module" src="src/spring.js"></script>
+  <script type="module" src="src/runway-section.js"></script>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

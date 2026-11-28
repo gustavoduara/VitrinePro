@@ -1,0 +1,216 @@
+{
+  "brand": "Carusel",
+  "tagline": "Curated runway, endless style.",
+  "currency": "BRL",
+  "nav": [
+    "New In",
+    "Collections",
+    "About"
+  ],
+  "models": [
+    {
+      "id": "look-1",
+      "name": "Urban Edge",
+      "image": "assets/models/model-1.jpg",
+      "pieces": [
+        {
+          "name": "Cropped Zip Hoodie",
+          "category": "Outerwear",
+          "price": 349,
+          "pin": [
+            0.48,
+            0.28
+          ]
+        },
+        {
+          "name": "Cargo Wide Pants",
+          "category": "Bottoms",
+          "price": 289,
+          "pin": [
+            0.42,
+            0.62
+          ]
+        },
+        {
+          "name": "Platform Sneakers",
+          "category": "Shoes",
+          "price": 459,
+          "pin": [
+            0.5,
+            0.92
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look-2",
+      "name": "Dark Matter",
+      "image": "assets/models/model-2.jpg",
+      "pieces": [
+        {
+          "name": "Nylon Bomber Jacket",
+          "category": "Outerwear",
+          "price": 599,
+          "pin": [
+            0.5,
+            0.3
+          ]
+        },
+        {
+          "name": "Navy Utility Trousers",
+          "category": "Bottoms",
+          "price": 319,
+          "pin": [
+            0.46,
+            0.65
+          ]
+        },
+        {
+          "name": "Leather Low-tops",
+          "category": "Shoes",
+          "price": 489,
+          "pin": [
+            0.5,
+            0.93
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look-3",
+      "name": "Sand Dune",
+      "image": "assets/models/model-3.jpg",
+      "pieces": [
+        {
+          "name": "Linen Cropped Jacket",
+          "category": "Outerwear",
+          "price": 429,
+          "pin": [
+            0.48,
+            0.26
+          ]
+        },
+        {
+          "name": "Silk Midi Slip Dress",
+          "category": "Dresses",
+          "price": 549,
+          "pin": [
+            0.5,
+            0.55
+          ]
+        },
+        {
+          "name": "Leather Flat Sandals",
+          "category": "Shoes",
+          "price": 299,
+          "pin": [
+            0.5,
+            0.93
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look-4",
+      "name": "Autumn Suede",
+      "image": "assets/models/model-4.jpg",
+      "pieces": [
+        {
+          "name": "Suede Overshirt Jacket",
+          "category": "Outerwear",
+          "price": 1290,
+          "pin": [
+            0.48,
+            0.32
+          ]
+        },
+        {
+          "name": "Tailored Wool Trousers",
+          "category": "Bottoms",
+          "price": 399,
+          "pin": [
+            0.46,
+            0.65
+          ]
+        },
+        {
+          "name": "Suede Desert Boots",
+          "category": "Shoes",
+          "price": 549,
+          "pin": [
+            0.48,
+            0.93
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look-5",
+      "name": "Ivory Power",
+      "image": "assets/models/model-5.jpg",
+      "pieces": [
+        {
+          "name": "Oversized Blazer",
+          "category": "Outerwear",
+          "price": 749,
+          "pin": [
+            0.5,
+            0.3
+          ]
+        },
+        {
+          "name": "Straight Indigo Jeans",
+          "category": "Bottoms",
+          "price": 349,
+          "pin": [
+            0.46,
+            0.65
+          ]
+        },
+        {
+          "name": "Canvas Low Sneakers",
+          "category": "Shoes",
+          "price": 389,
+          "pin": [
+            0.5,
+            0.92
+          ]
+        }
+      ]
+    },
+    {
+      "id": "look-6",
+      "name": "Charcoal Overcoat",
+      "image": "assets/models/model-6.jpg",
+      "pieces": [
+        {
+          "name": "Wool Belted Overcoat",
+          "category": "Outerwear",
+          "price": 1490,
+          "pin": [
+            0.5,
+            0.32
+          ]
+        },
+        {
+          "name": "Pleated Wide Trousers",
+          "category": "Bottoms",
+          "price": 429,
+          "pin": [
+            0.44,
+            0.68
+          ]
+        },
+        {
+          "name": "Chunky Leather Derbies",
+          "category": "Shoes",
+          "price": 589,
+          "pin": [
+            0.5,
+            0.93
+          ]
+        }
+      ]
+    }
+  ]
+}
