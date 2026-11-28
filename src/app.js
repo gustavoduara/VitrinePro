@@ -106,6 +106,20 @@ function renderSearch() {
   });
 }
 
+// ── Theme Toggle ────────────────────────────
+const themeToggle = document.getElementById('themeToggle');
+let isDark = true;
+try { isDark = localStorage.getItem('vitrine-theme') !== 'light'; } catch {}
+if (!isDark) document.documentElement.classList.add('light');
+themeToggle.textContent = isDark ? '☾' : '☀';
+
+themeToggle.addEventListener('click', () => {
+  isDark = !isDark;
+  document.documentElement.classList.toggle('light', !isDark);
+  themeToggle.textContent = isDark ? '☾' : '☀';
+  try { localStorage.setItem('vitrine-theme', isDark ? 'dark' : 'light'); } catch {}
+});
+
 // ── Loading Screen ──────────────────────────
 const loadingScreen = document.getElementById('loadingScreen');
 window.addEventListener('load', () => {
