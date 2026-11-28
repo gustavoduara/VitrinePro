@@ -21,7 +21,6 @@ const pinsHTML = site.models
     (m, i) => `
         <div class="runway-model" data-index="${i}" data-look-id="${m.id}">
           <img src="${m.image}" alt="${m.name}" loading="${i < 2 ? 'eager' : 'lazy'}" draggable="false">
-          <span class="look-label">${m.name}</span>
           ${m.pieces
             .map(
               (p, pi) =>
@@ -32,14 +31,29 @@ const pinsHTML = site.models
   )
   .join('\n');
 
+const dotsHTML = site.models
+  .map((_, i) => `<button class="runway-dot${i === 0 ? ' active' : ''}" data-index="${i}"></button>`)
+  .join('\n        ');
+
+const marqueeItems = [
+  `Free delivery from $200`,
+  `30-day returns`,
+  `Complete a look and save 15%`,
+];
+const marqueeHTML = [...marqueeItems, ...marqueeItems, ...marqueeItems, ...marqueeItems]
+  .map(t => `<span>${t}</span>`)
+  .join('\n      ');
+
 const template = readFileSync(resolve(root, 'src/template.html'), 'utf-8');
 
 const html = template
   .replaceAll('{{BRAND}}', site.brand)
   .replaceAll('{{TAGLINE}}', site.tagline)
-  .replace('{{NAV_LINKS}}', site.nav.map(n => `<a href="#">${n}</a>`).join('\n            '))
+  .replace('{{NAV_LINKS}}', site.nav.map(n => `<a href="#">${n}</a>`).join('\n      '))
+  .replace('{{MARQUEE_ITEMS}}', marqueeHTML)
   .replace('{{MODELS_DATA}}', modelsDataAttr)
   .replace('{{MODELS_HTML}}', pinsHTML)
+  .replace('{{DOTS_HTML}}', dotsHTML)
   .replace('{{YEAR}}', new Date().getFullYear().toString());
 
 writeFileSync(resolve(root, 'index.html'), html, 'utf-8');
