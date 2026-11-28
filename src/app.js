@@ -1,6 +1,6 @@
-const runway   = document.querySelector('runway-section');
-const panel    = document.getElementById('lookPanel');
-const lookName = document.getElementById('lookName');
+const runway     = document.querySelector('runway-section');
+const panel      = document.getElementById('lookPanel');
+const lookName   = document.getElementById('lookName');
 const lookPieces = document.getElementById('lookPieces');
 const bagToggle  = document.getElementById('bagToggle');
 const bagDrawer  = document.getElementById('bagDrawer');
@@ -10,42 +10,48 @@ const bagItems   = document.getElementById('bagItems');
 const bagFooter  = document.getElementById('bagFooter');
 const bagCount   = document.getElementById('bagCount');
 const bagTotal   = document.getElementById('bagTotal');
-
-const modeBtns = document.querySelectorAll('.mode-btn');
+const dots       = document.querySelectorAll('.runway-dot');
 
 const siteData = JSON.parse(runway.dataset.models);
-
 let bag = [];
 
 function formatPrice(v) {
   return 'R$ ' + v.toFixed(2).replace('.', ',');
 }
 
-// ── Mode Toggle ──────────────────────────────
-modeBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    modeBtns.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    runway.mode = btn.dataset.mode;
+// ── Dots Navigation ──────────────────────────
+dots.forEach(dot => {
+  dot.addEventListener('click', () => {
+    runway.goTo(parseInt(dot.dataset.index, 10));
   });
 });
+
+function updateDots(idx) {
+  dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+}
 
 // ── Model Change → Update Panel ──────────────
 runway.addEventListener('model-change', (e) => {
   const model = siteData[e.detail.index];
   if (!model) return;
-  updatePanel(model);
+  updatePanel(model, e.detail.index);
+  updateDots(e.detail.index);
 });
 
-function updatePanel(model) {
+function updatePanel(model, modelIdx) {
   lookName.textContent = model.name;
   lookPieces.innerHTML = '';
 
   model.pieces.forEach((piece, i) => {
     const card = document.createElement('div');
     card.className = 'piece-card';
+
+    const thumbStyle = buildThumbStyle(piece, model.image);
+
     card.innerHTML = `
-      <div class="piece-swatch">${i + 1}</div>
+      <div class="piece-thumb">
+        <img src="${model.image}" alt="${piece.name}" style="${thumbStyle}" draggable="false">
+      </div>
       <div class="piece-info">
         <div class="piece-name">${piece.name}</div>
         <div class="piece-price">${formatPrice(piece.price)}</div>
@@ -54,8 +60,13 @@ function updatePanel(model) {
     `;
     lookPieces.appendChild(card);
   });
+}
 
-  panel.classList.add('open');
+function buildThumbStyle(piece) {
+  const [px, py] = piece.pin;
+  const ox = px * 100;
+  const oy = py * 100;
+  return `object-fit: cover; object-position: ${ox}% ${oy}%; transform: scale(2.2);`;
 }
 
 // ── Pin Interactions ─────────────────────────
@@ -82,7 +93,7 @@ runway.addEventListener('click', (e) => {
   const data = siteData[modelIdx];
   if (!data) return;
 
-  updatePanel(data);
+  updatePanel(data, modelIdx);
   highlightPiece(pieceIdx);
 });
 
@@ -109,11 +120,11 @@ function hideTooltip(pin) {
 function highlightPiece(idx) {
   const cards = lookPieces.querySelectorAll('.piece-card');
   cards.forEach((c, i) => {
-    c.style.background = i === idx ? 'rgba(0,0,0,.04)' : '';
+    c.style.background = i === idx ? 'rgba(0,0,0,.03)' : '';
   });
 }
 
-// ── Add to Bag (from panel) ──────────────────
+// ── Add to Bag ───────────────────────────────
 lookPieces.addEventListener('click', (e) => {
   const btn = e.target.closest('.piece-add');
   if (!btn) return;
@@ -137,17 +148,14 @@ function removeBag(uid) {
 
 function renderBag() {
   bagCount.textContent = bag.length;
-
   if (bag.length === 0) {
     bagItems.innerHTML = '<p class="bag-empty">Your bag is empty.</p>';
     bagFooter.hidden = true;
     return;
   }
-
   bagFooter.hidden = false;
   let total = 0;
   bagItems.innerHTML = '';
-
   bag.forEach(item => {
     total += item.price;
     const el = document.createElement('div');
@@ -161,7 +169,6 @@ function renderBag() {
     `;
     bagItems.appendChild(el);
   });
-
   bagTotal.textContent = formatPrice(total);
 }
 
@@ -175,18 +182,10 @@ function pulseCount() {
   setTimeout(() => bagCount.style.transform = '', 200);
 }
 
-// ── Bag Drawer Toggle ────────────────────────
+// ── Bag Drawer ───────────────────────────────
 bagToggle.addEventListener('click', () => bagDrawer.classList.add('open'));
 bagClose.addEventListener('click', () => bagDrawer.classList.remove('open'));
 bagOverlay.addEventListener('click', () => bagDrawer.classList.remove('open'));
 
 // ── Init ─────────────────────────────────────
-// Panel starts closed on load; opens on first pin click or model change
-let panelOpened = false;
-
-runway.addEventListener('model-change', () => {
-  if (!panelOpened) {
-    panelOpened = true;
-    setTimeout(() => panel.classList.add('open'), 600);
-  }
-});
+if (siteData[0]) updatePanel(siteData[0], 0);
