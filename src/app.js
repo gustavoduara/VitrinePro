@@ -398,19 +398,52 @@ const checkoutBack    = document.getElementById('checkoutBack');
 const checkoutForm    = document.getElementById('checkoutForm');
 const bagCheckout     = document.getElementById('bagCheckout');
 
-bagCheckout.addEventListener('click', () => {
-  if (bag.length === 0) return;
-  bagDrawer.classList.remove('open');
+const couponInput = document.getElementById('couponInput');
+const couponApply = document.getElementById('couponApply');
+const couponMsg   = document.getElementById('couponMsg');
 
+const coupons = { KINGS10: 10, RUAL20: 20, FIRST15: 15 };
+let appliedCoupon = null;
+
+couponApply.addEventListener('click', () => {
+  const code = couponInput.value.trim().toUpperCase();
+  if (coupons[code]) {
+    appliedCoupon = { code, pct: coupons[code] };
+    couponMsg.textContent = `Cupom ${code} aplicado! -${coupons[code]}%`;
+    couponMsg.className = 'coupon-msg success';
+    updateCheckoutSummary();
+  } else {
+    appliedCoupon = null;
+    couponMsg.textContent = 'Cupom inválido.';
+    couponMsg.className = 'coupon-msg error';
+    updateCheckoutSummary();
+  }
+});
+
+function updateCheckoutSummary() {
   let total = 0;
   let html = '';
   bag.forEach(item => {
     total += item.price;
     html += `<div class="checkout-line"><span>${item.name}</span><span>${formatPrice(item.price)}</span></div>`;
   });
+  if (appliedCoupon) {
+    const disc = total * appliedCoupon.pct / 100;
+    html += `<div class="checkout-line" style="color:#4CAF50"><span>Desconto (${appliedCoupon.pct}%)</span><span>-${formatPrice(disc)}</span></div>`;
+    total -= disc;
+  }
   html += `<div class="checkout-line total"><span>Total</span><span>${formatPrice(total)}</span></div>`;
   checkoutSummary.innerHTML = html;
+}
 
+bagCheckout.addEventListener('click', () => {
+  if (bag.length === 0) return;
+  bagDrawer.classList.remove('open');
+  appliedCoupon = null;
+  couponInput.value = '';
+  couponMsg.textContent = '';
+  couponMsg.className = 'coupon-msg';
+  updateCheckoutSummary();
   setTimeout(() => checkoutOverlay.classList.add('open'), 200);
 });
 

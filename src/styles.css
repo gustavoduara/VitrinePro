@@ -914,6 +914,49 @@ runway-section:active { cursor: grabbing; }
   letter-spacing: .04em;
   margin-bottom: 24px;
 }
+.coupon-section { margin-bottom: 20px; }
+.coupon-row {
+  display: flex;
+  gap: 8px;
+}
+.coupon-input {
+  flex: 1;
+  padding: 10px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: .85rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.coupon-input:focus { outline: none; border-color: var(--accent); }
+.coupon-apply {
+  padding: 10px 18px;
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--heading);
+  font-size: .85rem;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.coupon-apply:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+.coupon-msg {
+  font-size: .78rem;
+  margin-top: 6px;
+  min-height: 1.2em;
+}
+.coupon-msg.success { color: #4CAF50; }
+.coupon-msg.error { color: #F44336; }
+
 .checkout-summary {
   margin-bottom: 24px;
   border-bottom: 1px solid var(--border);
