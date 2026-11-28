@@ -19,6 +19,28 @@ function formatPrice(v) {
   return 'R$ ' + v.toFixed(2).replace('.', ',');
 }
 
+// ── Loading Screen ──────────────────────────
+const loadingScreen = document.getElementById('loadingScreen');
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    loadingScreen.classList.add('fade-out');
+    startEntryAnimations();
+    loadingScreen.addEventListener('transitionend', () => {
+      loadingScreen.remove();
+    }, { once: true });
+  }, 1200);
+});
+
+// ── Entry Animations (stagger) ──────────────
+function startEntryAnimations() {
+  const els = document.querySelectorAll('.anim-hidden');
+  els.forEach((el, i) => {
+    setTimeout(() => {
+      el.classList.add('anim-in');
+    }, i * 120);
+  });
+}
+
 // ── Dots Navigation ──────────────────────────
 dots.forEach(dot => {
   dot.addEventListener('click', () => {
@@ -56,7 +78,7 @@ function updatePanel(model, modelIdx) {
         <div class="piece-name">${piece.name}</div>
         <div class="piece-price">${formatPrice(piece.price)}</div>
       </div>
-      <button class="piece-add" data-model="${model.id}" data-piece="${i}" title="Add to bag">+</button>
+      <button class="piece-add" data-model="${model.id}" data-piece="${i}" title="Adicionar à sacola">+</button>
     `;
     lookPieces.appendChild(card);
   });
@@ -120,7 +142,7 @@ function hideTooltip(pin) {
 function highlightPiece(idx) {
   const cards = lookPieces.querySelectorAll('.piece-card');
   cards.forEach((c, i) => {
-    c.style.background = i === idx ? 'rgba(0,0,0,.03)' : '';
+    c.style.background = i === idx ? 'rgba(232,84,30,.06)' : '';
   });
 }
 
@@ -165,7 +187,7 @@ function renderBag() {
         <div class="bag-item-name">${item.name}</div>
         <div class="bag-item-price">${formatPrice(item.price)}</div>
       </div>
-      <button class="bag-item-remove" data-uid="${item.uid}">Remove</button>
+      <button class="bag-item-remove" data-uid="${item.uid}">Remover</button>
     `;
     bagItems.appendChild(el);
   });
@@ -186,6 +208,65 @@ function pulseCount() {
 bagToggle.addEventListener('click', () => bagDrawer.classList.add('open'));
 bagClose.addEventListener('click', () => bagDrawer.classList.remove('open'));
 bagOverlay.addEventListener('click', () => bagDrawer.classList.remove('open'));
+
+// ── Checkout ─────────────────────────────────
+const checkoutOverlay = document.getElementById('checkoutOverlay');
+const checkoutSummary = document.getElementById('checkoutSummary');
+const checkoutBack    = document.getElementById('checkoutBack');
+const checkoutForm    = document.getElementById('checkoutForm');
+const bagCheckout     = document.getElementById('bagCheckout');
+
+bagCheckout.addEventListener('click', () => {
+  if (bag.length === 0) return;
+  bagDrawer.classList.remove('open');
+
+  let total = 0;
+  let html = '';
+  bag.forEach(item => {
+    total += item.price;
+    html += `<div class="checkout-line"><span>${item.name}</span><span>${formatPrice(item.price)}</span></div>`;
+  });
+  html += `<div class="checkout-line total"><span>Total</span><span>${formatPrice(total)}</span></div>`;
+  checkoutSummary.innerHTML = html;
+
+  setTimeout(() => checkoutOverlay.classList.add('open'), 200);
+});
+
+checkoutBack.addEventListener('click', () => {
+  checkoutOverlay.classList.remove('open');
+  setTimeout(() => bagDrawer.classList.add('open'), 300);
+});
+
+checkoutForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const btn = checkoutForm.querySelector('.checkout-submit');
+  btn.textContent = 'Processando...';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    bag = [];
+    renderBag();
+    checkoutOverlay.classList.remove('open');
+    btn.textContent = 'Confirmar Pagamento';
+    btn.disabled = false;
+
+    const toast = document.createElement('div');
+    toast.style.cssText = `
+      position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+      background:var(--accent);color:#fff;padding:20px 32px;border-radius:8px;
+      font-family:var(--heading);font-size:1.2rem;text-transform:uppercase;
+      letter-spacing:.06em;z-index:9999;animation:slideUp .5s cubic-bezier(.22,1,.36,1);
+      box-shadow:0 8px 32px rgba(232,84,30,.4);
+    `;
+    toast.textContent = 'Pedido confirmado!';
+    document.body.appendChild(toast);
+    setTimeout(() => {
+      toast.style.transition = 'opacity .4s';
+      toast.style.opacity = '0';
+      setTimeout(() => toast.remove(), 400);
+    }, 2000);
+  }, 1800);
+});
 
 // ── Init ─────────────────────────────────────
 if (siteData[0]) updatePanel(siteData[0], 0);

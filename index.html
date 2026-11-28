@@ -12,7 +12,16 @@
 </head>
 <body>
 
-  <div class="marquee-bar">
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-logo-wrap">
+      <img src="assets/k2-logo.png" alt="K2 Store">
+      <div class="loading-spinner"></div>
+    </div>
+    <span class="loading-brand">K2 Store</span>
+  </div>
+
+  <div class="marquee-bar anim-hidden">
     <div class="marquee-track" id="marqueeTrack">
       <span>Frete grátis acima de R$300</span>
       <span>Troca garantida em 30 dias</span>
@@ -33,7 +42,7 @@
     </div>
   </div>
 
-  <header class="site-header">
+  <header class="site-header anim-hidden">
     <a href="/" class="logo">K2 Store</a>
     <div class="header-right">
       <a href="#">Lançamentos</a>
@@ -45,10 +54,10 @@
 
   <div class="main-content">
     <div class="main-left">
-      <h1 class="hero-title">Vista-se de<br><span class="accent">atitude.</span></h1>
-      <p class="hero-sub">Looks completos das maiores marcas do streetwear. Toque nos números para explorar cada peça.</p>
+      <h1 class="hero-title anim-hidden">Vista-se de<br><span class="accent">atitude.</span></h1>
+      <p class="hero-sub anim-hidden">Looks completos das maiores marcas do streetwear. Toque nos números para explorar cada peça.</p>
 
-      <runway-section mode="ring" data-models='[{"id":"look-1","name":"Street Classic","image":"assets/models/model-1.jpg","pieces":[{"name":"Moletom Nike Sportswear","category":"Tops","price":399.9,"pin":[0.48,0.28]},{"name":"Calça Jogger Adidas","category":"Bottoms","price":299.9,"pin":[0.42,0.62]},{"name":"Nike Air Max 90","category":"Sneakers","price":799.9,"pin":[0.5,0.92]}]},{"id":"look-2","name":"Night Run","image":"assets/models/model-2.jpg","pieces":[{"name":"Jaqueta The North Face","category":"Outerwear","price":899.9,"pin":[0.5,0.3]},{"name":"Calça Cargo HIGH","category":"Bottoms","price":349.9,"pin":[0.46,0.65]},{"name":"New Balance 574","category":"Sneakers","price":699.9,"pin":[0.5,0.93]}]},{"id":"look-3","name":"Urban Flow","image":"assets/models/model-3.jpg","pieces":[{"name":"Camiseta Tommy Hilfiger","category":"Tops","price":299.9,"pin":[0.48,0.26]},{"name":"Bermuda Colcci","category":"Bottoms","price":249.9,"pin":[0.5,0.55]},{"name":"Vans Old Skool","category":"Sneakers","price":449.9,"pin":[0.5,0.93]}]},{"id":"look-4","name":"Drop Day","image":"assets/models/model-4.jpg","pieces":[{"name":"Jaqueta Columbia","category":"Outerwear","price":749.9,"pin":[0.48,0.32]},{"name":"Calça Calvin Klein Jeans","category":"Bottoms","price":429.9,"pin":[0.46,0.65]},{"name":"Adidas Forum Low","category":"Sneakers","price":599.9,"pin":[0.48,0.93]}]},{"id":"look-5","name":"Off-Duty","image":"assets/models/model-5.jpg","pieces":[{"name":"Moletom Converse","category":"Tops","price":349.9,"pin":[0.5,0.3]},{"name":"Calça ÖUS Original","category":"Bottoms","price":279.9,"pin":[0.46,0.65]},{"name":"Converse Chuck 70","category":"Sneakers","price":549.9,"pin":[0.5,0.92]}]},{"id":"look-6","name":"Winter Layers","image":"assets/models/model-6.jpg","pieces":[{"name":"Puffer Jacket Tesla","category":"Outerwear","price":599.9,"pin":[0.5,0.32]},{"name":"Calça Sarja Nike SB","category":"Bottoms","price":379.9,"pin":[0.44,0.68]},{"name":"Nike Dunk Low","category":"Sneakers","price":849.9,"pin":[0.5,0.93]}]}]'>
+      <runway-section class="anim-hidden" mode="ring" data-models='[{"id":"look-1","name":"Street Classic","image":"assets/models/model-1.jpg","pieces":[{"name":"Moletom Nike Sportswear","category":"Tops","price":399.9,"pin":[0.48,0.28]},{"name":"Calça Jogger Adidas","category":"Bottoms","price":299.9,"pin":[0.42,0.62]},{"name":"Nike Air Max 90","category":"Sneakers","price":799.9,"pin":[0.5,0.92]}]},{"id":"look-2","name":"Night Run","image":"assets/models/model-2.jpg","pieces":[{"name":"Jaqueta The North Face","category":"Outerwear","price":899.9,"pin":[0.5,0.3]},{"name":"Calça Cargo HIGH","category":"Bottoms","price":349.9,"pin":[0.46,0.65]},{"name":"New Balance 574","category":"Sneakers","price":699.9,"pin":[0.5,0.93]}]},{"id":"look-3","name":"Urban Flow","image":"assets/models/model-3.jpg","pieces":[{"name":"Camiseta Tommy Hilfiger","category":"Tops","price":299.9,"pin":[0.48,0.26]},{"name":"Bermuda Colcci","category":"Bottoms","price":249.9,"pin":[0.5,0.55]},{"name":"Vans Old Skool","category":"Sneakers","price":449.9,"pin":[0.5,0.93]}]},{"id":"look-4","name":"Drop Day","image":"assets/models/model-4.jpg","pieces":[{"name":"Jaqueta Columbia","category":"Outerwear","price":749.9,"pin":[0.48,0.32]},{"name":"Calça Calvin Klein Jeans","category":"Bottoms","price":429.9,"pin":[0.46,0.65]},{"name":"Adidas Forum Low","category":"Sneakers","price":599.9,"pin":[0.48,0.93]}]},{"id":"look-5","name":"Off-Duty","image":"assets/models/model-5.jpg","pieces":[{"name":"Moletom Converse","category":"Tops","price":349.9,"pin":[0.5,0.3]},{"name":"Calça ÖUS Original","category":"Bottoms","price":279.9,"pin":[0.46,0.65]},{"name":"Converse Chuck 70","category":"Sneakers","price":549.9,"pin":[0.5,0.92]}]},{"id":"look-6","name":"Winter Layers","image":"assets/models/model-6.jpg","pieces":[{"name":"Puffer Jacket Tesla","category":"Outerwear","price":599.9,"pin":[0.5,0.32]},{"name":"Calça Sarja Nike SB","category":"Bottoms","price":379.9,"pin":[0.44,0.68]},{"name":"Nike Dunk Low","category":"Sneakers","price":849.9,"pin":[0.5,0.93]}]}]'>
         <div class="runway-stage">
           
         <div class="runway-model" data-index="0" data-look-id="look-1">
@@ -95,7 +104,7 @@
         </div>
       </runway-section>
 
-      <div class="runway-dots" id="runwayDots">
+      <div class="runway-dots anim-hidden" id="runwayDots">
         <button class="runway-dot active" data-index="0"></button>
         <button class="runway-dot" data-index="1"></button>
         <button class="runway-dot" data-index="2"></button>
@@ -106,7 +115,7 @@
     </div>
   </div>
 
-  <aside class="look-panel open" id="lookPanel">
+  <aside class="look-panel open anim-hidden" id="lookPanel">
     <div class="look-panel-inner">
       <p class="look-panel-tab">O Look</p>
       <p class="look-panel-name" id="lookName">—</p>
@@ -129,12 +138,42 @@
           <span>Total</span>
           <span id="bagTotal">R$ 0,00</span>
         </div>
-        <button class="bag-checkout">Finalizar Compra</button>
+        <button class="bag-checkout" id="bagCheckout">Finalizar Compra</button>
       </div>
     </div>
   </div>
 
-  <footer class="site-footer">
+  <!-- Checkout Overlay -->
+  <div class="checkout-overlay" id="checkoutOverlay">
+    <div class="checkout-card">
+      <button class="checkout-back" id="checkoutBack">← Voltar à sacola</button>
+      <h2 class="checkout-heading">Pagamento</h2>
+      <div class="checkout-summary" id="checkoutSummary"></div>
+      <form class="checkout-form" id="checkoutForm">
+        <div class="checkout-field">
+          <label>Nome completo</label>
+          <input type="text" placeholder="Seu nome" required>
+        </div>
+        <div class="checkout-field">
+          <label>Número do cartão</label>
+          <input type="text" placeholder="0000 0000 0000 0000" maxlength="19" required>
+        </div>
+        <div class="checkout-row">
+          <div class="checkout-field">
+            <label>Validade</label>
+            <input type="text" placeholder="MM/AA" maxlength="5" required>
+          </div>
+          <div class="checkout-field">
+            <label>CVV</label>
+            <input type="text" placeholder="000" maxlength="4" required>
+          </div>
+        </div>
+        <button type="submit" class="checkout-submit">Confirmar Pagamento</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer anim-hidden">
     <p>&copy; 2026 K2 Store — Lages, SC</p>
   </footer>
 

@@ -2,6 +2,7 @@
   "brand": "K2 Store",
   "tagline": "Cada momento, inesquecível.",
   "currency": "BRL",
+  "logo": "assets/k2-logo.png",
   "nav": ["Lançamentos", "Sneakers", "Marcas"],
   "models": [
     {
