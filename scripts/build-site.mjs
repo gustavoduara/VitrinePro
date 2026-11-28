@@ -36,9 +36,10 @@ const dotsHTML = site.models
   .join('\n        ');
 
 const marqueeItems = [
-  `Free delivery from $200`,
-  `30-day returns`,
-  `Complete a look and save 15%`,
+  `Frete grátis acima de R$300`,
+  `Troca garantida em 30 dias`,
+  `Lançamentos toda semana`,
+  `Nike · Adidas · Vans · New Balance · Tommy`,
 ];
 const marqueeHTML = [...marqueeItems, ...marqueeItems, ...marqueeItems, ...marqueeItems]
   .map(t => `<span>${t}</span>`)
