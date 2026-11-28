@@ -15,6 +15,22 @@ const dots       = document.querySelectorAll('.runway-dot');
 const siteData = JSON.parse(runway.dataset.models);
 let bag = [];
 
+// ── Wishlist (localStorage) ─────────────────
+let wishlist = [];
+try { wishlist = JSON.parse(localStorage.getItem('vitrine-wishlist') || '[]'); } catch {}
+function saveWishlist() {
+  try { localStorage.setItem('vitrine-wishlist', JSON.stringify(wishlist)); } catch {}
+}
+function isWished(modelId, pieceIdx) {
+  return wishlist.some(w => w.modelId === modelId && w.pieceIdx === pieceIdx);
+}
+function toggleWish(modelId, pieceIdx) {
+  const idx = wishlist.findIndex(w => w.modelId === modelId && w.pieceIdx === pieceIdx);
+  if (idx >= 0) wishlist.splice(idx, 1);
+  else wishlist.push({ modelId, pieceIdx });
+  saveWishlist();
+}
+
 function formatPrice(v) {
   return 'R$ ' + v.toFixed(2).replace('.', ',');
 }
@@ -70,6 +86,7 @@ function updatePanel(model, modelIdx) {
 
     const thumbStyle = buildThumbStyle(piece, model.image);
 
+    const wished = isWished(model.id, i);
     card.innerHTML = `
       <div class="piece-thumb">
         <img src="${model.image}" alt="${piece.name}" style="${thumbStyle}" draggable="false">
@@ -78,7 +95,10 @@ function updatePanel(model, modelIdx) {
         <div class="piece-name">${piece.name}</div>
         <div class="piece-price">${formatPrice(piece.price)}</div>
       </div>
-      <button class="piece-add" data-model="${model.id}" data-piece="${i}" title="Adicionar à sacola">+</button>
+      <div class="piece-actions">
+        <button class="piece-wish${wished ? ' active' : ''}" data-model="${model.id}" data-piece="${i}" title="Favoritar">&#9829;</button>
+        <button class="piece-add" data-model="${model.id}" data-piece="${i}" title="Adicionar à sacola">+</button>
+      </div>
     `;
     lookPieces.appendChild(card);
   });
@@ -193,8 +213,16 @@ productAddBtn.addEventListener('click', () => {
   productOverlay.classList.remove('open');
 });
 
-// ── Add to Bag ───────────────────────────────
+// ── Add to Bag / Wishlist ────────────────────
 lookPieces.addEventListener('click', (e) => {
+  const wishBtn = e.target.closest('.piece-wish');
+  if (wishBtn) {
+    const modelId = wishBtn.dataset.model;
+    const pieceIdx = parseInt(wishBtn.dataset.piece, 10);
+    toggleWish(modelId, pieceIdx);
+    wishBtn.classList.toggle('active');
+    return;
+  }
   const btn = e.target.closest('.piece-add');
   if (btn) {
     const modelId = btn.dataset.model;

@@ -348,6 +348,29 @@ runway-section:active { cursor: grabbing; }
   font-weight: 500;
 }
 
+.piece-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.piece-wish {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .85rem;
+  transition: all .2s;
+  line-height: 1;
+}
+.piece-wish:hover { border-color: #e44; color: #e44; }
+.piece-wish.active {
+  color: #e44;
+  border-color: #e44;
+  background: rgba(228,68,68,.1);
+}
 .piece-add {
   width: 30px;
   height: 30px;
