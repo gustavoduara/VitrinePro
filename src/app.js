@@ -149,7 +149,7 @@ function removeBag(uid) {
 function renderBag() {
   bagCount.textContent = bag.length;
   if (bag.length === 0) {
-    bagItems.innerHTML = '<p class="bag-empty">Your bag is empty.</p>';
+    bagItems.innerHTML = '<p class="bag-empty">Sua sacola está vazia.</p>';
     bagFooter.hidden = true;
     return;
   }
