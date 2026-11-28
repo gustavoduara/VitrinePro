@@ -268,5 +268,19 @@ checkoutForm.addEventListener('submit', (e) => {
   }, 1800);
 });
 
+// ── Mobile Panel Toggle ─────────────────────
+const lookPanelTab = document.querySelector('.look-panel-tab');
+lookPanelTab.addEventListener('click', () => {
+  if (window.innerWidth <= 900) {
+    panel.classList.toggle('open');
+  }
+});
+
+runway.addEventListener('model-change', () => {
+  if (window.innerWidth <= 900) {
+    panel.classList.add('open');
+  }
+});
+
 // ── Init ─────────────────────────────────────
 if (siteData[0]) updatePanel(siteData[0], 0);
