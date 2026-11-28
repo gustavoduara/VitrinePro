@@ -51,9 +51,26 @@
       <a href="#">Lançamentos</a>
       <a href="#">Sneakers</a>
       <a href="#">Roupas</a>
+      <button class="search-toggle" id="searchToggle" title="Buscar">&#128269;</button>
       <button class="bag-toggle" id="bagToggle">Sacola (<span id="bagCount">0</span>)</button>
     </div>
   </header>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-bar">
+      <input type="text" class="search-input" id="searchInput" placeholder="Buscar peças, marcas...">
+      <button class="search-close" id="searchClose">&times;</button>
+    </div>
+    <div class="search-filters" id="searchFilters">
+      <button class="search-chip active" data-cat="all">Todos</button>
+      <button class="search-chip" data-cat="Tops">Tops</button>
+      <button class="search-chip" data-cat="Bottoms">Bottoms</button>
+      <button class="search-chip" data-cat="Sneakers">Sneakers</button>
+      <button class="search-chip" data-cat="Outerwear">Outerwear</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
 
   <div class="main-content">
     <div class="main-left">

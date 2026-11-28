@@ -35,6 +35,77 @@ function formatPrice(v) {
   return 'R$ ' + v.toFixed(2).replace('.', ',');
 }
 
+// ── Search ──────────────────────────────────
+const searchToggle  = document.getElementById('searchToggle');
+const searchOverlay = document.getElementById('searchOverlay');
+const searchInput   = document.getElementById('searchInput');
+const searchClose   = document.getElementById('searchClose');
+const searchFilters = document.getElementById('searchFilters');
+const searchResults = document.getElementById('searchResults');
+let searchCat = 'all';
+
+searchToggle.addEventListener('click', () => {
+  searchOverlay.classList.add('open');
+  setTimeout(() => searchInput.focus(), 100);
+  renderSearch();
+});
+searchClose.addEventListener('click', () => {
+  searchOverlay.classList.remove('open');
+  searchInput.value = '';
+});
+
+searchFilters.addEventListener('click', (e) => {
+  const chip = e.target.closest('.search-chip');
+  if (!chip) return;
+  searchFilters.querySelectorAll('.search-chip').forEach(c => c.classList.remove('active'));
+  chip.classList.add('active');
+  searchCat = chip.dataset.cat;
+  renderSearch();
+});
+
+searchInput.addEventListener('input', () => renderSearch());
+
+function renderSearch() {
+  const q = searchInput.value.toLowerCase().trim();
+  let results = [];
+  siteData.forEach((model, mi) => {
+    model.pieces.forEach((piece, pi) => {
+      if (searchCat !== 'all' && piece.category !== searchCat) return;
+      if (q && !piece.name.toLowerCase().includes(q) && !piece.category.toLowerCase().includes(q)) return;
+      results.push({ piece, model, mi, pi });
+    });
+  });
+
+  if (results.length === 0) {
+    searchResults.innerHTML = '<p class="search-empty">Nenhum resultado encontrado.</p>';
+    return;
+  }
+
+  searchResults.innerHTML = '';
+  results.forEach(({ piece, model, mi, pi }) => {
+    const el = document.createElement('div');
+    el.className = 'search-result';
+    const [px, py] = piece.pin;
+    el.innerHTML = `
+      <div class="search-result-thumb">
+        <img src="${model.image}" alt="${piece.name}" style="object-fit:cover;object-position:${px*100}% ${py*100}%;transform:scale(2);">
+      </div>
+      <div class="search-result-info">
+        <div class="search-result-name">${piece.name}</div>
+        <div class="search-result-meta">${model.name} · ${piece.category}</div>
+      </div>
+      <span class="search-result-price">${formatPrice(piece.price)}</span>
+    `;
+    el.addEventListener('click', () => {
+      searchOverlay.classList.remove('open');
+      searchInput.value = '';
+      runway.goTo(mi);
+      setTimeout(() => highlightPiece(pi), 300);
+    });
+    searchResults.appendChild(el);
+  });
+}
+
 // ── Loading Screen ──────────────────────────
 const loadingScreen = document.getElementById('loadingScreen');
 window.addEventListener('load', () => {
