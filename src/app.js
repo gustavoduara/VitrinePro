@@ -280,7 +280,7 @@ productOverlay.addEventListener('click', (e) => {
 });
 productAddBtn.addEventListener('click', () => {
   if (!currentProduct) return;
-  addToBag(currentProduct.piece, currentProduct.modelId);
+  addToBag(currentProduct.piece, currentProduct.modelId, productAddBtn);
   productOverlay.classList.remove('open');
 });
 
@@ -299,7 +299,7 @@ lookPieces.addEventListener('click', (e) => {
     const modelId = btn.dataset.model;
     const pieceIdx = parseInt(btn.dataset.piece, 10);
     const model = siteData.find(m => m.id === modelId);
-    if (model) addToBag(model.pieces[pieceIdx], modelId);
+    if (model) addToBag(model.pieces[pieceIdx], modelId, btn);
     return;
   }
   const card = e.target.closest('.piece-card');
@@ -312,10 +312,36 @@ lookPieces.addEventListener('click', (e) => {
   if (model) openProduct(model.pieces[pieceIdx], model.image, modelId);
 });
 
-function addToBag(piece, modelId) {
+function addToBag(piece, modelId, originEl) {
   bag.push({ ...piece, modelId, uid: Date.now() + Math.random() });
   renderBag();
-  pulseCount();
+  if (originEl) flyToBag(originEl, piece);
+  else pulseCount();
+}
+
+function flyToBag(originEl, piece) {
+  const rect = originEl.getBoundingClientRect();
+  const bagRect = bagToggle.getBoundingClientRect();
+
+  const model = siteData.find(m => m.pieces.includes(piece));
+  const fly = document.createElement('div');
+  fly.className = 'fly-item';
+  fly.innerHTML = `<img src="${model ? model.image : ''}" alt="" style="object-position:${piece.pin[0]*100}% ${piece.pin[1]*100}%;transform:scale(2);">`;
+
+  fly.style.left = rect.left + rect.width / 2 - 24 + 'px';
+  fly.style.top  = rect.top + rect.height / 2 - 24 + 'px';
+  document.body.appendChild(fly);
+
+  requestAnimationFrame(() => {
+    fly.style.left = bagRect.left + bagRect.width / 2 - 24 + 'px';
+    fly.style.top  = bagRect.top + bagRect.height / 2 - 24 + 'px';
+    fly.classList.add('flying');
+  });
+
+  fly.addEventListener('transitionend', () => {
+    fly.remove();
+    pulseCount();
+  }, { once: true });
 }
 
 function removeBag(uid) {
