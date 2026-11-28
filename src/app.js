@@ -146,15 +146,71 @@ function highlightPiece(idx) {
   });
 }
 
+// ── Product Detail Overlay ───────────────────
+const productOverlay  = document.getElementById('productOverlay');
+const productClose    = document.getElementById('productClose');
+const productImage    = document.getElementById('productImage');
+const productCategory = document.getElementById('productCategory');
+const productName     = document.getElementById('productName');
+const productPrice    = document.getElementById('productPrice');
+const productSizes    = document.getElementById('productSizes');
+const productAddBtn   = document.getElementById('productAddBtn');
+
+const defaultSizes = ['P', 'M', 'G', 'GG'];
+const shoeSizes    = ['38', '39', '40', '41', '42', '43'];
+let currentProduct = null;
+
+function openProduct(piece, modelImage, modelId) {
+  currentProduct = { piece, modelId };
+  productImage.innerHTML = `<img src="${modelImage}" alt="${piece.name}" style="object-position: ${piece.pin[0]*100}% ${piece.pin[1]*100}%;">`;
+  productCategory.textContent = piece.category;
+  productName.textContent = piece.name;
+  productPrice.textContent = formatPrice(piece.price);
+
+  const sizes = piece.category === 'Sneakers' ? shoeSizes : defaultSizes;
+  productSizes.innerHTML = '';
+  sizes.forEach((s, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'product-size-btn' + (i === 1 ? ' active' : '');
+    btn.textContent = s;
+    btn.addEventListener('click', () => {
+      productSizes.querySelectorAll('.product-size-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+    productSizes.appendChild(btn);
+  });
+
+  productOverlay.classList.add('open');
+}
+
+productClose.addEventListener('click', () => productOverlay.classList.remove('open'));
+productOverlay.addEventListener('click', (e) => {
+  if (e.target === productOverlay) productOverlay.classList.remove('open');
+});
+productAddBtn.addEventListener('click', () => {
+  if (!currentProduct) return;
+  addToBag(currentProduct.piece, currentProduct.modelId);
+  productOverlay.classList.remove('open');
+});
+
 // ── Add to Bag ───────────────────────────────
 lookPieces.addEventListener('click', (e) => {
   const btn = e.target.closest('.piece-add');
-  if (!btn) return;
-  const modelId = btn.dataset.model;
-  const pieceIdx = parseInt(btn.dataset.piece, 10);
+  if (btn) {
+    const modelId = btn.dataset.model;
+    const pieceIdx = parseInt(btn.dataset.piece, 10);
+    const model = siteData.find(m => m.id === modelId);
+    if (model) addToBag(model.pieces[pieceIdx], modelId);
+    return;
+  }
+  const card = e.target.closest('.piece-card');
+  if (!card) return;
+  const addBtn = card.querySelector('.piece-add');
+  if (!addBtn) return;
+  const modelId = addBtn.dataset.model;
+  const pieceIdx = parseInt(addBtn.dataset.piece, 10);
   const model = siteData.find(m => m.id === modelId);
-  if (!model) return;
-  addToBag(model.pieces[pieceIdx], modelId);
+  if (model) openProduct(model.pieces[pieceIdx], model.image, modelId);
 });
 
 function addToBag(piece, modelId) {
