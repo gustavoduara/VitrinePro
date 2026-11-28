@@ -1,155 +1,155 @@
 {
-  "brand": "Carusel",
-  "tagline": "Curated runway, endless style.",
+  "brand": "K2 Store",
+  "tagline": "Cada momento, inesquecível.",
   "currency": "BRL",
-  "nav": ["New In", "Collections", "About"],
+  "nav": ["Lançamentos", "Sneakers", "Marcas"],
   "models": [
     {
       "id": "look-1",
-      "name": "Urban Edge",
+      "name": "Street Classic",
       "image": "assets/models/model-1.jpg",
       "pieces": [
         {
-          "name": "Cropped Zip Hoodie",
-          "category": "Outerwear",
-          "price": 349.00,
+          "name": "Moletom Nike Sportswear",
+          "category": "Tops",
+          "price": 399.90,
           "pin": [0.48, 0.28]
         },
         {
-          "name": "Cargo Wide Pants",
+          "name": "Calça Jogger Adidas",
           "category": "Bottoms",
-          "price": 289.00,
+          "price": 299.90,
           "pin": [0.42, 0.62]
         },
         {
-          "name": "Platform Sneakers",
-          "category": "Shoes",
-          "price": 459.00,
+          "name": "Nike Air Max 90",
+          "category": "Sneakers",
+          "price": 799.90,
           "pin": [0.50, 0.92]
         }
       ]
     },
     {
       "id": "look-2",
-      "name": "Dark Matter",
+      "name": "Night Run",
       "image": "assets/models/model-2.jpg",
       "pieces": [
         {
-          "name": "Nylon Bomber Jacket",
+          "name": "Jaqueta The North Face",
           "category": "Outerwear",
-          "price": 599.00,
+          "price": 899.90,
           "pin": [0.50, 0.30]
         },
         {
-          "name": "Navy Utility Trousers",
+          "name": "Calça Cargo HIGH",
           "category": "Bottoms",
-          "price": 319.00,
+          "price": 349.90,
           "pin": [0.46, 0.65]
         },
         {
-          "name": "Leather Low-tops",
-          "category": "Shoes",
-          "price": 489.00,
+          "name": "New Balance 574",
+          "category": "Sneakers",
+          "price": 699.90,
           "pin": [0.50, 0.93]
         }
       ]
     },
     {
       "id": "look-3",
-      "name": "Sand Dune",
+      "name": "Urban Flow",
       "image": "assets/models/model-3.jpg",
       "pieces": [
         {
-          "name": "Linen Cropped Jacket",
-          "category": "Outerwear",
-          "price": 429.00,
+          "name": "Camiseta Tommy Hilfiger",
+          "category": "Tops",
+          "price": 299.90,
           "pin": [0.48, 0.26]
         },
         {
-          "name": "Silk Midi Slip Dress",
-          "category": "Dresses",
-          "price": 549.00,
+          "name": "Bermuda Colcci",
+          "category": "Bottoms",
+          "price": 249.90,
           "pin": [0.50, 0.55]
         },
         {
-          "name": "Leather Flat Sandals",
-          "category": "Shoes",
-          "price": 299.00,
+          "name": "Vans Old Skool",
+          "category": "Sneakers",
+          "price": 449.90,
           "pin": [0.50, 0.93]
         }
       ]
     },
     {
       "id": "look-4",
-      "name": "Autumn Suede",
+      "name": "Drop Day",
       "image": "assets/models/model-4.jpg",
       "pieces": [
         {
-          "name": "Suede Overshirt Jacket",
+          "name": "Jaqueta Columbia",
           "category": "Outerwear",
-          "price": 1290.00,
+          "price": 749.90,
           "pin": [0.48, 0.32]
         },
         {
-          "name": "Tailored Wool Trousers",
+          "name": "Calça Calvin Klein Jeans",
           "category": "Bottoms",
-          "price": 399.00,
+          "price": 429.90,
           "pin": [0.46, 0.65]
         },
         {
-          "name": "Suede Desert Boots",
-          "category": "Shoes",
-          "price": 549.00,
+          "name": "Adidas Forum Low",
+          "category": "Sneakers",
+          "price": 599.90,
           "pin": [0.48, 0.93]
         }
       ]
     },
     {
       "id": "look-5",
-      "name": "Ivory Power",
+      "name": "Off-Duty",
       "image": "assets/models/model-5.jpg",
       "pieces": [
         {
-          "name": "Oversized Blazer",
-          "category": "Outerwear",
-          "price": 749.00,
+          "name": "Moletom Converse",
+          "category": "Tops",
+          "price": 349.90,
           "pin": [0.50, 0.30]
         },
         {
-          "name": "Straight Indigo Jeans",
+          "name": "Calça ÖUS Original",
           "category": "Bottoms",
-          "price": 349.00,
+          "price": 279.90,
           "pin": [0.46, 0.65]
         },
         {
-          "name": "Canvas Low Sneakers",
-          "category": "Shoes",
-          "price": 389.00,
+          "name": "Converse Chuck 70",
+          "category": "Sneakers",
+          "price": 549.90,
           "pin": [0.50, 0.92]
         }
       ]
     },
     {
       "id": "look-6",
-      "name": "Charcoal Overcoat",
+      "name": "Winter Layers",
       "image": "assets/models/model-6.jpg",
       "pieces": [
         {
-          "name": "Wool Belted Overcoat",
+          "name": "Puffer Jacket Tesla",
           "category": "Outerwear",
-          "price": 1490.00,
+          "price": 599.90,
           "pin": [0.50, 0.32]
         },
         {
-          "name": "Pleated Wide Trousers",
+          "name": "Calça Sarja Nike SB",
           "category": "Bottoms",
-          "price": 429.00,
+          "price": 379.90,
           "pin": [0.44, 0.68]
         },
         {
-          "name": "Chunky Leather Derbies",
-          "category": "Shoes",
-          "price": 589.00,
+          "name": "Nike Dunk Low",
+          "category": "Sneakers",
+          "price": 849.90,
           "pin": [0.50, 0.93]
         }
       ]
