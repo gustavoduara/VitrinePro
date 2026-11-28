@@ -9,6 +9,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="src/styles.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#E8541E">
+  <link rel="apple-touch-icon" href="assets/k2-logo.png">
 </head>
 <body>
 
@@ -31,9 +34,27 @@
     <a href="/" class="logo">{{BRAND}}</a>
     <div class="header-right">
       {{NAV_LINKS}}
+      <button class="theme-toggle" id="themeToggle" title="Alternar tema">&#9790;</button>
+      <button class="search-toggle" id="searchToggle" title="Buscar">&#128269;</button>
       <button class="bag-toggle" id="bagToggle">Sacola (<span id="bagCount">0</span>)</button>
     </div>
   </header>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-bar">
+      <input type="text" class="search-input" id="searchInput" placeholder="Buscar peças, marcas...">
+      <button class="search-close" id="searchClose">&times;</button>
+    </div>
+    <div class="search-filters" id="searchFilters">
+      <button class="search-chip active" data-cat="all">Todos</button>
+      <button class="search-chip" data-cat="Tops">Tops</button>
+      <button class="search-chip" data-cat="Bottoms">Bottoms</button>
+      <button class="search-chip" data-cat="Sneakers">Sneakers</button>
+      <button class="search-chip" data-cat="Outerwear">Outerwear</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
 
   <div class="main-content">
     <div class="main-left">
@@ -80,12 +101,39 @@
     </div>
   </div>
 
+  <!-- Product Detail Overlay -->
+  <div class="product-overlay" id="productOverlay">
+    <div class="product-card">
+      <button class="product-close" id="productClose">&times;</button>
+      <div class="product-layout">
+        <div class="product-image" id="productImage"></div>
+        <div class="product-details">
+          <span class="product-category" id="productCategory"></span>
+          <h2 class="product-name" id="productName"></h2>
+          <p class="product-price" id="productPrice"></p>
+          <div class="product-sizes">
+            <span class="product-sizes-label">Tamanho</span>
+            <div class="product-sizes-grid" id="productSizes"></div>
+          </div>
+          <button class="product-add-btn" id="productAddBtn">Adicionar à Sacola</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Checkout Overlay -->
   <div class="checkout-overlay" id="checkoutOverlay">
     <div class="checkout-card">
       <button class="checkout-back" id="checkoutBack">← Voltar à sacola</button>
       <h2 class="checkout-heading">Pagamento</h2>
       <div class="checkout-summary" id="checkoutSummary"></div>
+      <div class="coupon-section">
+        <div class="coupon-row">
+          <input type="text" class="coupon-input" id="couponInput" placeholder="Código do cupom">
+          <button type="button" class="coupon-apply" id="couponApply">Aplicar</button>
+        </div>
+        <p class="coupon-msg" id="couponMsg"></p>
+      </div>
       <form class="checkout-form" id="checkoutForm">
         <div class="checkout-field">
           <label>Nome completo</label>
@@ -117,5 +165,10 @@
   <script type="module" src="src/spring.js"></script>
   <script type="module" src="src/runway-section.js"></script>
   <script type="module" src="src/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+  </script>
 </body>
 </html>
