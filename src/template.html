@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{BRAND}} — {{TAGLINE}}</title>
+  <meta name="description" content="{{BRAND}}: {{TAGLINE}}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="/" class="logo">{{BRAND}}</a>
+    <nav class="main-nav">
+      {{NAV_LINKS}}
+    </nav>
+    <button class="bag-toggle" id="bagToggle">Bag (<span id="bagCount">0</span>)</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 class="hero-title">{{TAGLINE}}</h1>
+      <div class="hero-controls">
+        <button class="mode-btn active" data-mode="ring">Ring View</button>
+        <button class="mode-btn" data-mode="scroll">Scroll View</button>
+      </div>
+    </section>
+
+    <runway-section mode="ring" data-models='{{MODELS_DATA}}'>
+      <div class="runway-stage">
+        {{MODELS_HTML}}
+      </div>
+    </runway-section>
+
+    <aside class="look-panel" id="lookPanel">
+      <div class="look-panel-inner">
+        <h2 class="look-panel-title">The Look</h2>
+        <p class="look-panel-name" id="lookName">—</p>
+        <div class="look-pieces" id="lookPieces"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="bag-drawer" id="bagDrawer">
+    <div class="bag-drawer-overlay" id="bagOverlay"></div>
+    <div class="bag-drawer-content">
+      <div class="bag-header">
+        <h2>Your Bag</h2>
+        <button class="bag-close" id="bagClose">&times;</button>
+      </div>
+      <div class="bag-items" id="bagItems">
+        <p class="bag-empty">Your bag is empty.</p>
+      </div>
+      <div class="bag-footer" id="bagFooter" hidden>
+        <div class="bag-total">
+          <span>Total</span>
+          <span id="bagTotal">R$ 0,00</span>
+        </div>
+        <button class="bag-checkout">Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; {{YEAR}} {{BRAND}}. All rights reserved.</p>
+  </footer>
+
+  <script type="module" src="src/spring.js"></script>
+  <script type="module" src="src/runway-section.js"></script>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
