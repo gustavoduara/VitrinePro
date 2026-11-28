@@ -12,13 +12,22 @@
 </head>
 <body>
 
-  <div class="marquee-bar">
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-logo-wrap">
+      <img src="{{LOGO}}" alt="{{BRAND}}">
+      <div class="loading-spinner"></div>
+    </div>
+    <span class="loading-brand">{{BRAND}}</span>
+  </div>
+
+  <div class="marquee-bar anim-hidden">
     <div class="marquee-track" id="marqueeTrack">
       {{MARQUEE_ITEMS}}
     </div>
   </div>
 
-  <header class="site-header">
+  <header class="site-header anim-hidden">
     <a href="/" class="logo">{{BRAND}}</a>
     <div class="header-right">
       {{NAV_LINKS}}
@@ -28,22 +37,22 @@
 
   <div class="main-content">
     <div class="main-left">
-      <h1 class="hero-title">Lages Rua.<br><span class="accent">Estilo Real.</span></h1>
-      <p class="hero-sub">Looks completos das maiores marcas. Toque nos números para ver cada peça do outfit.</p>
+      <h1 class="hero-title anim-hidden">Lages Rua.<br><span class="accent">Estilo Real.</span></h1>
+      <p class="hero-sub anim-hidden">Looks completos das maiores marcas. Toque nos números para ver cada peça do outfit.</p>
 
-      <runway-section mode="ring" data-models='{{MODELS_DATA}}'>
+      <runway-section class="anim-hidden" mode="ring" data-models='{{MODELS_DATA}}'>
         <div class="runway-stage">
           {{MODELS_HTML}}
         </div>
       </runway-section>
 
-      <div class="runway-dots" id="runwayDots">
+      <div class="runway-dots anim-hidden" id="runwayDots">
         {{DOTS_HTML}}
       </div>
     </div>
   </div>
 
-  <aside class="look-panel open" id="lookPanel">
+  <aside class="look-panel open anim-hidden" id="lookPanel">
     <div class="look-panel-inner">
       <p class="look-panel-tab">O Look</p>
       <p class="look-panel-name" id="lookName">—</p>
@@ -66,12 +75,42 @@
           <span>Total</span>
           <span id="bagTotal">R$ 0,00</span>
         </div>
-        <button class="bag-checkout">Finalizar Compra</button>
+        <button class="bag-checkout" id="bagCheckout">Finalizar Compra</button>
       </div>
     </div>
   </div>
 
-  <footer class="site-footer">
+  <!-- Checkout Overlay -->
+  <div class="checkout-overlay" id="checkoutOverlay">
+    <div class="checkout-card">
+      <button class="checkout-back" id="checkoutBack">← Voltar à sacola</button>
+      <h2 class="checkout-heading">Pagamento</h2>
+      <div class="checkout-summary" id="checkoutSummary"></div>
+      <form class="checkout-form" id="checkoutForm">
+        <div class="checkout-field">
+          <label>Nome completo</label>
+          <input type="text" placeholder="Seu nome" required>
+        </div>
+        <div class="checkout-field">
+          <label>Número do cartão</label>
+          <input type="text" placeholder="0000 0000 0000 0000" maxlength="19" required>
+        </div>
+        <div class="checkout-row">
+          <div class="checkout-field">
+            <label>Validade</label>
+            <input type="text" placeholder="MM/AA" maxlength="5" required>
+          </div>
+          <div class="checkout-field">
+            <label>CVV</label>
+            <input type="text" placeholder="000" maxlength="4" required>
+          </div>
+        </div>
+        <button type="submit" class="checkout-submit">Confirmar Pagamento</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer anim-hidden">
     <p>&copy; {{YEAR}} {{BRAND}} — Rua Frei Rogério, 33 — Lages, SC</p>
   </footer>
 

@@ -2,6 +2,7 @@
   "brand": "Kings",
   "tagline": "A maior rede de streetwear.",
   "currency": "BRL",
+  "logo": "assets/kings-logo.png",
   "nav": [
     "Lançamentos",
     "Sneakers",

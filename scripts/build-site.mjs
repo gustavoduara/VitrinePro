@@ -50,6 +50,7 @@ const template = readFileSync(resolve(root, 'src/template.html'), 'utf-8');
 const html = template
   .replaceAll('{{BRAND}}', site.brand)
   .replaceAll('{{TAGLINE}}', site.tagline)
+  .replaceAll('{{LOGO}}', site.logo || '')
   .replace('{{NAV_LINKS}}', site.nav.map(n => `<a href="#">${n}</a>`).join('\n      '))
   .replace('{{MARQUEE_ITEMS}}', marqueeHTML)
   .replace('{{MODELS_DATA}}', modelsDataAttr)

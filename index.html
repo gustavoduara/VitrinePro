@@ -12,7 +12,16 @@
 </head>
 <body>
 
-  <div class="marquee-bar">
+  <!-- Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-logo-wrap">
+      <img src="assets/kings-logo.png" alt="Kings">
+      <div class="loading-spinner"></div>
+    </div>
+    <span class="loading-brand">Kings</span>
+  </div>
+
+  <div class="marquee-bar anim-hidden">
     <div class="marquee-track" id="marqueeTrack">
       <span>Frete grátis para Lages</span>
       <span>Troca garantida em 30 dias</span>
@@ -33,7 +42,7 @@
     </div>
   </div>
 
-  <header class="site-header">
+  <header class="site-header anim-hidden">
     <a href="/" class="logo">Kings</a>
     <div class="header-right">
       <a href="#">Lançamentos</a>
@@ -45,10 +54,10 @@
 
   <div class="main-content">
     <div class="main-left">
-      <h1 class="hero-title">Lages Rua.<br><span class="accent">Estilo Real.</span></h1>
-      <p class="hero-sub">Looks completos das maiores marcas. Toque nos números para ver cada peça do outfit.</p>
+      <h1 class="hero-title anim-hidden">Lages Rua.<br><span class="accent">Estilo Real.</span></h1>
+      <p class="hero-sub anim-hidden">Looks completos das maiores marcas. Toque nos números para ver cada peça do outfit.</p>
 
-      <runway-section mode="ring" data-models='[{"id":"look-1","name":"Street Royal","image":"assets/models/model-1.jpg","pieces":[{"name":"Hoodie Nike Sportswear Club","category":"Tops","price":379.9,"pin":[0.48,0.28]},{"name":"Calça Jogger Nike","category":"Bottoms","price":319.9,"pin":[0.42,0.62]},{"name":"Air Jordan 1 Mid","category":"Sneakers","price":999.9,"pin":[0.5,0.92]}]},{"id":"look-2","name":"Urban Crown","image":"assets/models/model-2.jpg","pieces":[{"name":"Jaqueta Corta-Vento Adidas","category":"Outerwear","price":449.9,"pin":[0.5,0.3]},{"name":"Calça Approve Classic","category":"Bottoms","price":289.9,"pin":[0.46,0.65]},{"name":"Adidas Superstar","category":"Sneakers","price":599.9,"pin":[0.5,0.93]}]},{"id":"look-3","name":"Skate Session","image":"assets/models/model-3.jpg","pieces":[{"name":"Camiseta Vans Classic","category":"Tops","price":179.9,"pin":[0.48,0.26]},{"name":"Bermuda Approve Streetwear","category":"Bottoms","price":219.9,"pin":[0.5,0.55]},{"name":"Vans Old Skool","category":"Sneakers","price":449.9,"pin":[0.5,0.93]}]},{"id":"look-4","name":"Fresh Drop","image":"assets/models/model-4.jpg","pieces":[{"name":"Moletom Puma Essentials","category":"Tops","price":349.9,"pin":[0.48,0.32]},{"name":"Calça Cargo Approve","category":"Bottoms","price":329.9,"pin":[0.46,0.65]},{"name":"Puma Suede Classic","category":"Sneakers","price":499.9,"pin":[0.48,0.93]}]},{"id":"look-5","name":"Night Prowl","image":"assets/models/model-5.jpg","pieces":[{"name":"Jaqueta Nike Windrunner","category":"Outerwear","price":549.9,"pin":[0.5,0.3]},{"name":"Calça Nike Tech Fleece","category":"Bottoms","price":479.9,"pin":[0.46,0.65]},{"name":"Nike Dunk Low","category":"Sneakers","price":849.9,"pin":[0.5,0.92]}]},{"id":"look-6","name":"Comfort King","image":"assets/models/model-6.jpg","pieces":[{"name":"Moletom Adidas Trefoil","category":"Tops","price":399.9,"pin":[0.5,0.32]},{"name":"Calça Adidas Essentials","category":"Bottoms","price":299.9,"pin":[0.44,0.68]},{"name":"Crocs Classic Clog","category":"Sneakers","price":249.9,"pin":[0.5,0.93]}]}]'>
+      <runway-section class="anim-hidden" mode="ring" data-models='[{"id":"look-1","name":"Street Royal","image":"assets/models/model-1.jpg","pieces":[{"name":"Hoodie Nike Sportswear Club","category":"Tops","price":379.9,"pin":[0.48,0.28]},{"name":"Calça Jogger Nike","category":"Bottoms","price":319.9,"pin":[0.42,0.62]},{"name":"Air Jordan 1 Mid","category":"Sneakers","price":999.9,"pin":[0.5,0.92]}]},{"id":"look-2","name":"Urban Crown","image":"assets/models/model-2.jpg","pieces":[{"name":"Jaqueta Corta-Vento Adidas","category":"Outerwear","price":449.9,"pin":[0.5,0.3]},{"name":"Calça Approve Classic","category":"Bottoms","price":289.9,"pin":[0.46,0.65]},{"name":"Adidas Superstar","category":"Sneakers","price":599.9,"pin":[0.5,0.93]}]},{"id":"look-3","name":"Skate Session","image":"assets/models/model-3.jpg","pieces":[{"name":"Camiseta Vans Classic","category":"Tops","price":179.9,"pin":[0.48,0.26]},{"name":"Bermuda Approve Streetwear","category":"Bottoms","price":219.9,"pin":[0.5,0.55]},{"name":"Vans Old Skool","category":"Sneakers","price":449.9,"pin":[0.5,0.93]}]},{"id":"look-4","name":"Fresh Drop","image":"assets/models/model-4.jpg","pieces":[{"name":"Moletom Puma Essentials","category":"Tops","price":349.9,"pin":[0.48,0.32]},{"name":"Calça Cargo Approve","category":"Bottoms","price":329.9,"pin":[0.46,0.65]},{"name":"Puma Suede Classic","category":"Sneakers","price":499.9,"pin":[0.48,0.93]}]},{"id":"look-5","name":"Night Prowl","image":"assets/models/model-5.jpg","pieces":[{"name":"Jaqueta Nike Windrunner","category":"Outerwear","price":549.9,"pin":[0.5,0.3]},{"name":"Calça Nike Tech Fleece","category":"Bottoms","price":479.9,"pin":[0.46,0.65]},{"name":"Nike Dunk Low","category":"Sneakers","price":849.9,"pin":[0.5,0.92]}]},{"id":"look-6","name":"Comfort King","image":"assets/models/model-6.jpg","pieces":[{"name":"Moletom Adidas Trefoil","category":"Tops","price":399.9,"pin":[0.5,0.32]},{"name":"Calça Adidas Essentials","category":"Bottoms","price":299.9,"pin":[0.44,0.68]},{"name":"Crocs Classic Clog","category":"Sneakers","price":249.9,"pin":[0.5,0.93]}]}]'>
         <div class="runway-stage">
           
         <div class="runway-model" data-index="0" data-look-id="look-1">
@@ -95,7 +104,7 @@
         </div>
       </runway-section>
 
-      <div class="runway-dots" id="runwayDots">
+      <div class="runway-dots anim-hidden" id="runwayDots">
         <button class="runway-dot active" data-index="0"></button>
         <button class="runway-dot" data-index="1"></button>
         <button class="runway-dot" data-index="2"></button>
@@ -106,7 +115,7 @@
     </div>
   </div>
 
-  <aside class="look-panel open" id="lookPanel">
+  <aside class="look-panel open anim-hidden" id="lookPanel">
     <div class="look-panel-inner">
       <p class="look-panel-tab">O Look</p>
       <p class="look-panel-name" id="lookName">—</p>
@@ -129,12 +138,42 @@
           <span>Total</span>
           <span id="bagTotal">R$ 0,00</span>
         </div>
-        <button class="bag-checkout">Finalizar Compra</button>
+        <button class="bag-checkout" id="bagCheckout">Finalizar Compra</button>
       </div>
     </div>
   </div>
 
-  <footer class="site-footer">
+  <!-- Checkout Overlay -->
+  <div class="checkout-overlay" id="checkoutOverlay">
+    <div class="checkout-card">
+      <button class="checkout-back" id="checkoutBack">← Voltar à sacola</button>
+      <h2 class="checkout-heading">Pagamento</h2>
+      <div class="checkout-summary" id="checkoutSummary"></div>
+      <form class="checkout-form" id="checkoutForm">
+        <div class="checkout-field">
+          <label>Nome completo</label>
+          <input type="text" placeholder="Seu nome" required>
+        </div>
+        <div class="checkout-field">
+          <label>Número do cartão</label>
+          <input type="text" placeholder="0000 0000 0000 0000" maxlength="19" required>
+        </div>
+        <div class="checkout-row">
+          <div class="checkout-field">
+            <label>Validade</label>
+            <input type="text" placeholder="MM/AA" maxlength="5" required>
+          </div>
+          <div class="checkout-field">
+            <label>CVV</label>
+            <input type="text" placeholder="000" maxlength="4" required>
+          </div>
+        </div>
+        <button type="submit" class="checkout-submit">Confirmar Pagamento</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer anim-hidden">
     <p>&copy; 2026 Kings — Rua Frei Rogério, 33 — Lages, SC</p>
   </footer>
 
